@@ -1,0 +1,20 @@
+name: Video Yap
+on:
+  workflow_dispatch:
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install diffusers==0.35.1 transformers==4.56.1 accelerate==1.10.1 edge-tts==7.4.2
+      - run: python make.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videolar
+          path: videos/
